@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getUser } from '@/lib/supabase/server';
-import { makesAndCategories } from '@/lib/formData';
+import { listMakes } from '@/lib/formData';
 import ItemForm from '@/components/ItemForm';
 
 export const metadata: Metadata = { title: 'Add an item' };
@@ -15,14 +15,13 @@ export default async function Add({ searchParams }: { searchParams: Promise<{ pr
       ? supabase.from('products').select('id, make, model').eq('slug', slug).maybeSingle()
       : Promise.resolve({ data: null }),
     supabase.from('profiles').select('yearly_email').eq('id', user.id).maybeSingle(),
-    makesAndCategories(supabase),
+    listMakes(supabase),
   ]);
   return (
     <ItemForm
       editId={null}
       product={product}
-      makes={lists.makes}
-      categories={lists.categories}
+      makes={lists}
       showConsent={!profile?.yearly_email}
     />
   );

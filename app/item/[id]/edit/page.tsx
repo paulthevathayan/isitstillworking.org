@@ -19,7 +19,6 @@ export default async function Edit({ params }: { params: Promise<{ id: string }>
       editId={it.id}
       product={{ id: it.product_id, make: it.make, model: it.model }}
       makes={[]}
-      categories={[]}
       showConsent={false}
       initial={{
         boughtNew: it.bought_new,
