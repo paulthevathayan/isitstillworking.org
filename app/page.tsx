@@ -6,7 +6,7 @@ import ProductList, { type OverviewRow } from '@/components/ProductList';
 export default async function Home() {
   const { supabase, user } = await getUser();
   const { data } = await supabase.rpc('products_overview', { p_category: null, p_limit: 6 });
-  const top = (data ?? []) as OverviewRow[];
+  const top = ((data ?? []) as OverviewRow[]).filter((p) => p.logged > 0);
   return (
     <>
       <section className="hero">
@@ -42,7 +42,13 @@ export default async function Home() {
           <h2 style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-.03em', margin: 0 }}>Most logged</h2>
           <Link href="/browse" className="sm" style={{ padding: '10px 0' }}>All products</Link>
         </div>
-        <ProductList rows={top} />
+        {top.length ? (
+          <ProductList rows={top} />
+        ) : (
+          <p className="faint" style={{ borderTop: '1px solid var(--line)', paddingTop: 16 }}>
+            Nothing logged yet. Search above for something you own and be the first.
+          </p>
+        )}
       </section>
     </>
   );
