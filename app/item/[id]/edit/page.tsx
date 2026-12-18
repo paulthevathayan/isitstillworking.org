@@ -23,6 +23,7 @@ export default async function Edit({ params }: { params: Promise<{ id: string }>
       initial={{
         boughtNew: it.bought_new,
         yearBought: s(it.year_bought),
+        monthBought: s(it.month_bought),
         yearMade: s(it.year_made),
         stillHave: it.still_have,
         leftHow: it.left_how ?? 'sold',

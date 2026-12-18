@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { saveItem, deleteItem, type ItemInput } from '@/app/actions';
 import { useProductSearch, type ProductHit } from '@/components/ProductSearch';
 import { createClient } from '@/lib/supabase/client';
-import { CATEGORIES, CONSENT_WORDING, HOWS, thisYear, type LeftHow, type Status } from '@/lib/labels';
+import { CATEGORIES, CONSENT_WORDING, HOWS, MONTHS, thisYear, type LeftHow, type Status } from '@/lib/labels';
 
 type Picked = { id: string; make: string; model: string };
 
@@ -19,6 +19,7 @@ export type ItemFormProps = {
 type FormState = {
   boughtNew: boolean;
   yearBought: string;
+  monthBought: string;
   yearMade: string;
   stillHave: boolean;
   leftHow: LeftHow;
@@ -32,6 +33,7 @@ type FormState = {
 const BLANK: FormState = {
   boughtNew: true,
   yearBought: '',
+  monthBought: '',
   yearMade: '',
   stillHave: true,
   leftHow: 'sold',
@@ -247,13 +249,23 @@ export default function ItemForm({ editId, product, makes, showConsent, initial 
               <label className="sm mute" htmlFor="got">Year you got it</label>
               <input className="under" id="got" inputMode="numeric" maxLength={4} value={f.yearBought} onChange={(e) => set('yearBought', e.target.value)} placeholder={`e.g. ${YEAR - 3}`} />
             </div>
-            {!f.boughtNew ? (
+            <div>
+              <label className="sm mute" htmlFor="gotm">Month <span className="faint">optional</span></label>
+              <select className="under" id="gotm" value={f.monthBought} onChange={(e) => set('monthBought', e.target.value)}>
+                <option value="">Don’t know</option>
+                {MONTHS.map((m, i) => <option key={m} value={String(i + 1)}>{m}</option>)}
+              </select>
+            </div>
+          </div>
+          {!f.boughtNew && (
+            <div className="two" style={{ marginTop: 16 }}>
               <div>
                 <label className="sm mute" htmlFor="made">Year it was made <span className="faint">optional</span></label>
                 <input className="under" id="made" inputMode="numeric" maxLength={4} value={f.yearMade} onChange={(e) => set('yearMade', e.target.value)} placeholder="Roughly" />
               </div>
-            ) : <div />}
-          </div>
+              <div />
+            </div>
+          )}
           {!f.boughtNew && <p className="hint">Or when it was first sold new. A guess is fine, or leave it blank. We count its age from then.</p>}
         </div>
 

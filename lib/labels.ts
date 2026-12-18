@@ -35,6 +35,7 @@ export type ItemFact = {
   owner_id: string;
   product_id: string;
   year_bought: number;
+  month_bought: number | null;
   bought_new: boolean;
   year_made: number | null;
   still_have: boolean;
@@ -79,3 +80,9 @@ export const CATEGORIES = [
   'Bags and luggage',
   'Other',
 ] as const;
+
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// "Mar 2021", or just "2021" when the month wasn't given.
+export const gotWhen = (i: { year_bought: number; month_bought: number | null }) =>
+  i.month_bought ? `${MONTHS[i.month_bought - 1]} ${i.year_bought}` : String(i.year_bought);
