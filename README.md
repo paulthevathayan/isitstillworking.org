@@ -54,7 +54,8 @@ You need accounts on GitHub, Supabase and Vercel. Sign in to Vercel with GitHub,
 
 1. In your Supabase project, open **SQL Editor** › **New query**.
 2. Paste all of [`supabase/schema.sql`](supabase/schema.sql) and press **Run**. You should see "Success. No rows returned". (Only run this once. To start over while testing, run `reset.sql` first.)
-3. **New query** again, paste all of [`supabase/seed.sql`](supabase/seed.sql), press **Run**. Check **Table Editor › products** shows the starter products.
+3. If you ran `schema.sql` before 18 December 2026, also run [`supabase/grants.sql`](supabase/grants.sql) once (newer copies of `schema.sql` already include it).
+4. **New query** again, paste all of [`supabase/seed.sql`](supabase/seed.sql), press **Run**. Check **Table Editor › products** shows the starter products.
 
 ### 2. Supabase: set up sign-in
 
