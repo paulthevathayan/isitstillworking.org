@@ -2,7 +2,7 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
-import { CONSENT_WORDING, thisYear, type LeftHow, type Status } from '@/lib/labels';
+import { CATEGORIES, CONSENT_WORDING, thisYear, type LeftHow, type Status } from '@/lib/labels';
 
 // ---------- public ----------
 
@@ -54,8 +54,14 @@ export async function saveItem(input: ItemInput): Promise<{ error: string }> {
   if (!productId && !input.editId) {
     const np = input.newProduct;
     if (!np) return { error: 'Pick the make and model first.' };
-    const make = np.make.trim(), model = np.model.trim(), category = np.category.trim() || 'Other';
+    let make = np.make.trim().replace(/\s+/g, ' ');
+    const model = np.model.trim().replace(/\s+/g, ' ');
+    const category = np.category;
     if (!make || !model) return { error: 'Add both the make and the model.' };
+    if (!(CATEGORIES as readonly string[]).includes(category)) return { error: 'Pick a category.' };
+    // Keep one spelling per brand: "ikea" becomes "IKEA" if IKEA is already listed.
+    const { data: brand } = await supabase.from('products').select('make').ilike('make', like(make)).limit(1);
+    if (brand?.length) make = brand[0].make;
     if (make.length > 60 || model.length > 100 || category.length > 40) return { error: 'That name is too long.' };
 
     // Already in the list under the same name?

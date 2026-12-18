@@ -55,3 +55,27 @@ export type ItemFact = {
 
 export const shown = (i: Pick<ItemFact, 'still_have' | 'status'>): Shown =>
   i.still_have ? i.status : 'gone';
+
+// Categories people choose from when adding a new product. Add to this list to offer more.
+export const CATEGORIES = [
+  'Phones',
+  'Laptops and computers',
+  'Tablets',
+  'E-readers',
+  'Headphones and speakers',
+  'TVs',
+  'Cameras',
+  'Games consoles',
+  'Coffee machines',
+  'Kitchen appliances',
+  'Washing machines and dryers',
+  'Dishwashers',
+  'Fridges and freezers',
+  'Vacuums',
+  'Furniture',
+  'Tools',
+  'Bikes',
+  'Clothing and shoes',
+  'Bags and luggage',
+  'Other',
+] as const;

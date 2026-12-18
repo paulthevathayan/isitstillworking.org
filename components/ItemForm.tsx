@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { saveItem, deleteItem, type ItemInput } from '@/app/actions';
 import { useProductSearch, type ProductHit } from '@/components/ProductSearch';
 import { createClient } from '@/lib/supabase/client';
-import { CONSENT_WORDING, HOWS, thisYear, type LeftHow, type Status } from '@/lib/labels';
+import { CATEGORIES, CONSENT_WORDING, HOWS, thisYear, type LeftHow, type Status } from '@/lib/labels';
 
 type Picked = { id: string; make: string; model: string };
 
@@ -12,7 +12,6 @@ export type ItemFormProps = {
   editId: string | null;
   product: Picked | null;
   makes: string[];
-  categories: string[];
   showConsent: boolean;
   initial?: Partial<FormState>;
 };
@@ -60,7 +59,7 @@ function Seg<T extends string | boolean>({ label, value, options, onChange }: {
   );
 }
 
-export default function ItemForm({ editId, product, makes, categories, showConsent, initial }: ItemFormProps) {
+export default function ItemForm({ editId, product, makes, showConsent, initial }: ItemFormProps) {
   const YEAR = thisYear();
   const [f, setF] = useState<FormState>({ ...BLANK, ...initial });
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((s) => ({ ...s, [k]: v }));
@@ -71,7 +70,6 @@ export default function ItemForm({ editId, product, makes, categories, showConse
   const hits = useProductSearch(q);
   const [adding, setAdding] = useState(false);
   const [make, setMake] = useState('');
-  const [otherMake, setOtherMake] = useState('');
   const [model, setModel] = useState('');
   const [category, setCategory] = useState('');
   const [family, setFamily] = useState<ProductHit[]>([]);
@@ -81,7 +79,8 @@ export default function ItemForm({ editId, product, makes, categories, showConse
   const [pending, start] = useTransition();
   const [sure, setSure] = useState(false);
 
-  const realMake = make === '__other' ? otherMake.trim() : make;
+  // Use the existing spelling when someone types a brand we already have ("ikea" → "IKEA").
+  const realMake = makes.find((m) => m.toLowerCase() === make.trim().toLowerCase()) ?? make.trim();
 
   // Nudge to a specific model: while typing "iPhone", show the iPhones already listed.
   useEffect(() => {
@@ -103,15 +102,18 @@ export default function ItemForm({ editId, product, makes, categories, showConse
   }, [adding, realMake, model]);
 
   function startAdding() {
-    const words = q.trim().split(/\s+/);
-    const first = words[0] ?? '';
-    const known = makes.find((m) => m.toLowerCase() === first.toLowerCase());
+    // Guess the brand from what they typed: a known brand (even two words, like "De'Longhi"), else the first word.
+    const text = q.trim();
+    const known = [...makes]
+      .sort((a, b) => b.length - a.length)
+      .find((m) => text.toLowerCase() === m.toLowerCase() || text.toLowerCase().startsWith(m.toLowerCase() + ' '));
     if (known) {
       setMake(known);
-      setModel(words.slice(1).join(' '));
+      setModel(text.slice(known.length).trim());
     } else {
-      setMake('');
-      setModel(q.trim());
+      const [first = '', ...rest] = text.split(/\s+/);
+      setMake(first ? first[0].toUpperCase() + first.slice(1) : '');
+      setModel(rest.join(' '));
     }
     setAdding(true);
   }
@@ -120,7 +122,8 @@ export default function ItemForm({ editId, product, makes, categories, showConse
     e.preventDefault();
     setErr('');
     if (!picked && !adding) return setErr('Pick the make and model first.');
-    if (adding && (!realMake || !model.trim())) return setErr('Pick the make and add the model.');
+    if (adding && (!realMake || !model.trim())) return setErr('Add both the make and the model.');
+    if (adding && !category) return setErr('Pick a category.');
     const input: ItemInput = {
       editId,
       productId: picked?.id ?? null,
@@ -161,23 +164,14 @@ export default function ItemForm({ editId, product, makes, categories, showConse
               <div className="two">
                 <div>
                   <label className="sm mute" htmlFor="nmk">Make</label>
-                  <select className="under" id="nmk" value={make} onChange={(e) => setMake(e.target.value)}>
-                    <option value="">Choose a brand</option>
-                    {makes.map((m) => <option key={m} value={m}>{m}</option>)}
-                    <option value="__other">Another brand…</option>
-                  </select>
+                  <input className="under" id="nmk" list="makes" autoComplete="off" value={make} onChange={(e) => setMake(e.target.value)} placeholder="e.g. Bosch" />
+                  <datalist id="makes">{makes.map((m) => <option key={m} value={m} />)}</datalist>
                 </div>
                 <div>
                   <label className="sm mute" htmlFor="nmd">Model</label>
                   <input className="under" id="nmd" value={model} onChange={(e) => setModel(e.target.value)} placeholder="e.g. Serie 4 SMS4HVI33G" />
                 </div>
               </div>
-              {make === '__other' && (
-                <div>
-                  <label className="sm mute" htmlFor="nmo">Brand name</label>
-                  <input className="under" id="nmo" value={otherMake} onChange={(e) => setOtherMake(e.target.value)} placeholder="As it's written on the product" />
-                </div>
-              )}
               {family.length > 0 && (
                 <div className="nudge">
                   <p style={{ margin: '0 0 10px' }}>Is it one of these? Picking one keeps everyone&apos;s answers together.</p>
@@ -194,9 +188,12 @@ export default function ItemForm({ editId, product, makes, categories, showConse
                 </p>
               )}
               <div>
-                <label className="sm mute" htmlFor="ncat">Category</label>
-                <input className="under" id="ncat" list="cats" value={category} onChange={(e) => setCategory(e.target.value)} placeholder="e.g. Dishwashers" />
-                <datalist id="cats">{categories.map((c) => <option key={c} value={c} />)}</datalist>
+                <span className="sm mute" id="ncat" style={{ display: 'block', marginBottom: 8 }}>Category</span>
+                <div className="chips" role="group" aria-labelledby="ncat">
+                  {CATEGORIES.map((c) => (
+                    <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>
+                  ))}
+                </div>
               </div>
               <button type="button" className="link sm" style={{ alignSelf: 'flex-start' }} onClick={() => setAdding(false)}>
                 Search again instead
@@ -217,6 +214,7 @@ export default function ItemForm({ editId, product, makes, categories, showConse
                     if (e.key === 'Enter') {
                       e.preventDefault();
                       if (hits[0]) setPicked(hits[0]);
+                      else if (q.trim()) startAdding();
                     }
                   }}
                 />
