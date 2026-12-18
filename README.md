@@ -60,7 +60,7 @@ You need accounts on GitHub, Supabase and Vercel. Sign in to Vercel with GitHub,
 
 1. **Authentication › URL Configuration**
    - **Site URL**: `https://isitstillworking.org`
-   - **Redirect URLs**: add `https://isitstillworking.org/**`, `http://localhost:3000/**`, and `https://*-vercel.app/**` (that last one is for Vercel preview links; you can tighten it later).
+   - **Redirect URLs**: add `https://isitstillworking.org/**`, `http://localhost:3000/**`, and `https://*.vercel.app/**` (that last one is for your Vercel test links).
 2. **Authentication › Sign In / Providers › Email**: make sure Email is enabled. You can leave "Confirm email" on.
 3. **Sending emails to other people.** Supabase's built-in email only sends to members of your Supabase team, and only a few an hour. That's enough to test with your own address. Before friends sign up, connect Resend (free):
    1. Sign up at [resend.com](https://resend.com), **Domains › Add domain** › `isitstillworking.org`. It shows a few DNS records: add each in Namecheap (**Domain List › Manage › Advanced DNS › Add new record**), then press **Verify** in Resend.
@@ -74,11 +74,11 @@ You need accounts on GitHub, Supabase and Vercel. Sign in to Vercel with GitHub,
 
    ```html
    <h2>Sign in to is it still working?</h2>
-   <p><a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email">Sign in</a></p>
+   <p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">Sign in</a></p>
    <p>If you didn't ask for this, you can ignore this email.</p>
    ```
 
-   Until you do this, sign-in still works with Supabase's default email, as long as the link is opened in the same browser that asked for it. With it, people can ask on their laptop and tap the link on their phone.
+   Until you do this, sign-in still works with Supabase's default email, as long as the link is opened in the same browser that asked for it. With it, people can ask on their laptop and tap the link on their phone. The link always goes to your Site URL (`https://isitstillworking.org`), so test sign-in there rather than on a `vercel.app` link.
 
 ### 3. Vercel: put the site online
 
