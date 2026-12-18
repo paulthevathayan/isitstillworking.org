@@ -19,6 +19,7 @@ export type ItemInput = {
   newProduct: { make: string; model: string; category: string } | null;
   boughtNew: boolean;
   yearBought: string;
+  monthBought: string;
   yearMade: string;
   stillHave: boolean;
   leftHow: LeftHow;
@@ -92,6 +93,9 @@ export async function saveItem(input: ItemInput): Promise<{ error: string }> {
   // 2. Check the years make sense.
   const yearBought = year(input.yearBought);
   if (!yearBought) return { error: `Add the year you got it, between 1950 and ${now}.` };
+  const m = parseInt(input.monthBought, 10);
+  const monthBought = m >= 1 && m <= 12 ? m : null;
+  if (monthBought && yearBought === now && monthBought > new Date().getMonth() + 1) return { error: 'That month hasn’t happened yet.' };
   const yearMade = input.boughtNew ? null : year(input.yearMade);
   if (yearMade && yearMade > yearBought) return { error: 'The year it was made can’t be after the year you got it.' };
   const yearLeft = input.stillHave ? null : year(input.yearLeft);
@@ -104,6 +108,7 @@ export async function saveItem(input: ItemInput): Promise<{ error: string }> {
   const row = {
     bought_new: input.boughtNew,
     year_bought: yearBought,
+    month_bought: monthBought,
     year_made: yearMade,
     still_have: input.stillHave,
     left_how: input.stillHave ? null : input.leftHow,

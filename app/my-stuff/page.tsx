@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getUser } from '@/lib/supabase/server';
 import Mark from '@/components/Mark';
-import { HOWS, LABEL, shown, type ItemFact, type Shown } from '@/lib/labels';
+import { HOWS, LABEL, gotWhen, shown, type ItemFact, type Shown } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'My stuff' };
 
@@ -22,7 +22,7 @@ export default async function MyStuff({ searchParams }: { searchParams: Promise<
   const list = items.filter((x) => f === 'all' || x.s === f);
 
   const years = (i: ItemFact) =>
-    !i.still_have ? `${i.year_bought} to ${i.year_left ?? '?'}` : i.status === 'no' && i.year_stopped ? `${i.year_bought} to ${i.year_stopped}` : `since ${i.year_bought}`;
+    !i.still_have ? `${gotWhen(i)} to ${i.year_left ?? '?'}` : i.status === 'no' && i.year_stopped ? `${gotWhen(i)} to ${i.year_stopped}` : `since ${gotWhen(i)}`;
   const sub = (i: ItemFact) =>
     [
       i.bought_new ? 'Bought new' : `Bought used${i.year_made ? `, made ${i.year_made}` : ''}`,

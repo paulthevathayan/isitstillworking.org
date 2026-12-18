@@ -128,6 +128,12 @@ npm run dev                    # open http://localhost:3000
 
 ---
 
+## Database updates
+
+When a change needs the database updated, its SQL is in [`supabase/updates/`](supabase/updates). Run each file once in the SQL Editor, oldest first. A fresh setup from `schema.sql` already includes them.
+
+- `2026-12-18-month-bought.sql`: optional month you got it
+
 ## Looking after it
 
 - **Reported notes**: Supabase › **Table Editor › note_reports** lists each report with the item id. To hide a note, open **items**, find that id, set `notes_hidden` to `true`. The owner can't undo that.

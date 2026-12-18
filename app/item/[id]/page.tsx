@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { getUser } from '@/lib/supabase/server';
 import Mark from '@/components/Mark';
-import { HOWS, LABEL, SOURCE, shown, type ItemFact, type Status } from '@/lib/labels';
+import { HOWS, LABEL, SOURCE, gotWhen, shown, type ItemFact, type Status } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'My item' };
 
@@ -35,7 +35,7 @@ export default async function Item({ params }: { params: Promise<{ id: string }>
       <div className="stats" style={{ marginBottom: 48 }}>
         <div><b className="st"><Mark s={s} />{LABEL[s]}</b><span>now</span></div>
         <div><b>{it.age_years}</b><span>years old{it.year_made ? ` (made ${it.year_made})` : ''}</span></div>
-        <div><b>{it.year_bought}</b><span>you got it{it.bought_new ? '' : ', used'}</span></div>
+        <div><b>{gotWhen(it)}</b><span>you got it{it.bought_new ? '' : ', used'}</span></div>
         {!it.still_have && it.left_how && (
           <div><b>{it.year_left}</b><span>{HOWS[it.left_how].toLowerCase()}</span></div>
         )}

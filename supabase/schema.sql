@@ -76,6 +76,7 @@ create table public.items (
   owner_id      uuid not null default auth.uid() references auth.users (id) on delete cascade,
   product_id    uuid not null references public.products (id) on delete restrict,
   year_bought   smallint not null check (year_bought between 1950 and 2100),
+  month_bought  smallint check (month_bought between 1 and 12),       -- optional
   bought_new    boolean not null default true,
   year_made     smallint check (year_made between 1900 and 2100),   -- only if bought used, optional
   still_have    boolean not null default true,
