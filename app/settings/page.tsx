@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getUser } from '@/lib/supabase/server';
@@ -21,7 +22,7 @@ export default async function Settings() {
           <span className="l">How your data is used</span>
           <p className="mute sm">
             Your list is private. Product pages show only totals, and only once 5 or more people are in a group.
-            Notes appear only if you tick “share” on that item, without your name. Nothing is sold or shared with anyone.
+            Notes appear only if you tick “share” on that item, without your name. Nothing is sold or shared with anyone. <Link href="/about#data">More about your data</Link>
           </p>
         </div>
         <ul className="list" style={{ marginBottom: 28 }}>

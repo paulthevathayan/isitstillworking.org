@@ -30,7 +30,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main id="main">{children}</main>
           <footer className="row sp">
             <span>A personal, non-commercial project. No ads, sponsors or affiliate links.</span>
-            <span>isitstillworking.org</span>
+            <span className="row" style={{ gap: 20 }}>
+              <Link href="/about">About</Link>
+              <span>isitstillworking.org</span>
+            </span>
           </footer>
         </div>
       </body>

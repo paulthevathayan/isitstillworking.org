@@ -323,7 +323,7 @@ export default function ItemForm({ editId, product, makes, showConsent, initial 
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
               <span>
                 <b style={{ fontWeight: 600 }}>{CONSENT_WORDING.split('. ')[0]}.</b> {CONSENT_WORDING.split('. ').slice(1).join('. ')}{' '}
-                <Link href="/settings" className="mute">How my data is used</Link>
+                <Link href="/about#data" className="mute">How my data is used</Link>
               </span>
             </label>
           </div>
