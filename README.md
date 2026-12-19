@@ -21,8 +21,8 @@ app/                    one folder per page
   page.tsx              Home (search, how it works, most logged)
   browse/               All products, filter by category
   p/[slug]/             A product page (totals only, once 5+ owners)
-  signin/               Sign in with an email link
-  auth/confirm/         Where the email link lands
+  signin/               Sign in with a code sent by email
+  auth/confirm/         Handles a sign-in link, if an email template still has one
   my-stuff/             Your own list (private)
   add/                  Add an item
   item/[id]/            One of your items and its history; /edit to change it
@@ -71,15 +71,16 @@ You need accounts on GitHub, Supabase and Vercel. Sign in to Vercel with GitHub,
       - Host `smtp.resend.com`, port `465`, username `resend`, password = the Resend API key.
    4. **Authentication › Rate Limits**: raise "emails sent per hour" (e.g. 30).
 
-4. *(Recommended, after step 3)* **Authentication › Emails › Templates**. Supabase only lets you edit these once custom SMTP is set up. In both **Magic Link** and **Confirm signup**, replace the link with:
+4. **Authentication › Emails › Templates** (after step 3, since Supabase only lets you edit these once custom SMTP is set up). People sign in by typing a code from the email, so the email must show `{{ .Token }}`. In both **Magic Link** and **Confirm signup**, set the subject to `Your sign-in code` and the body to:
 
    ```html
-   <h2>Sign in to is it still working?</h2>
-   <p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">Sign in</a></p>
+   <h2>Your sign-in code</h2>
+   <p style="font-size:28px;letter-spacing:4px"><b>{{ .Token }}</b></p>
+   <p>Type this code on isitstillworking.org to sign in. It works for one hour.</p>
    <p>If you didn't ask for this, you can ignore this email.</p>
    ```
 
-   Until you do this, sign-in still works with Supabase's default email, as long as the link is opened in the same browser that asked for it. With it, people can ask on their laptop and tap the link on their phone. The link always goes to your Site URL (`https://isitstillworking.org`), so test sign-in there rather than on a `vercel.app` link.
+   Without `{{ .Token }}` the email has no code in it and nobody can sign in. The code length (6 by default) is under **Authentication › Sign In / Providers › Email › Email OTP Length**; the sign-in page accepts 6 to 10 digits.
 
 ### 3. Vercel: put the site online
 
