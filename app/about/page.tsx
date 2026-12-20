@@ -48,8 +48,7 @@ export default function About() {
         </p>
         <p>
           Every answer is kept, so each product builds up a record over time. Product pages show how many are
-          still working at each age, and only once five or more people have logged that product, so no one
-          person&apos;s answers can be picked out.
+          still working at each age, as totals only, never names.
         </p>
       </section>
 

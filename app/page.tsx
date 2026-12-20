@@ -12,13 +12,21 @@ export default async function Home() {
       <section className="hero">
         <h1>Is it still working?</h1>
         <p className="mute lede">Log what you own. Once a year, we ask. The answers show what really lasts.</p>
-        <ProductSearch big signedIn={!!user} />
-        <p className="sm mute" style={{ marginTop: 24 }}>
-          <Link href={user ? '/my-stuff' : '/signin'} style={{ fontWeight: 600 }}>
-            {user ? 'Go to my stuff' : 'Start your list'}
-          </Link>{' '}
-          · free, no ads
+        <Link className="btn big" href={user ? '/add' : '/signin?next=/add'}>
+          <span aria-hidden="true" style={{ fontSize: 26, lineHeight: 1, fontWeight: 400 }}>+</span>
+          Log something you own
+        </Link>
+        <p className="sm mute" style={{ marginTop: 16 }}>
+          {user ? (
+            <Link href="/my-stuff">Go to my stuff</Link>
+          ) : (
+            'Takes a minute. Free, no ads.'
+          )}
         </p>
+        <div className="hero-search">
+          <p className="sm faint" style={{ marginBottom: 4 }}>Or look up a product</p>
+          <ProductSearch signedIn={!!user} />
+        </div>
       </section>
       <section className="how">
         <div>
@@ -46,7 +54,7 @@ export default async function Home() {
           <ProductList rows={top} />
         ) : (
           <p className="faint" style={{ borderTop: '1px solid var(--line)', paddingTop: 16 }}>
-            Nothing logged yet. Search above for something you own and be the first.
+            Nothing logged yet. Log something you own and be the first.
           </p>
         )}
       </section>
