@@ -96,6 +96,4 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px;font-size:14px;c
 .btn.big{min-height:68px;padding:0 40px;font-size:21px;font-weight:600;gap:12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
 .hero-search{max-width:440px;margin:56px auto 0;text-align:left}
 nav.main a{display:inline-flex;align-items:center;gap:7px}
-.spin{flex:none;animation:spin 4s linear infinite;transform-style:preserve-3d}
-@keyframes spin{from{transform:perspective(60px) rotateX(18deg) rotateY(0)}to{transform:perspective(60px) rotateX(18deg) rotateY(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+nav.main svg{flex:none}
