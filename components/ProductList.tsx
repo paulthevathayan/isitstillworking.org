@@ -25,7 +25,7 @@ export default function ProductList({ rows }: { rows: OverviewRow[] }) {
               {p.pct_working_3_5 == null ? (
                 <>
                   <span className="bar none" />
-                  <span className="sm faint" style={{ width: 150 }}>Too few yet</span>
+                  <span className="sm faint" style={{ width: 150 }}>None at 3–5 yrs yet</span>
                 </>
               ) : (
                 <>

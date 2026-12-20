@@ -75,8 +75,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         ) : (
           <div style={{ gridColumn: 'span 3' }}>
             <p className="mute" style={{ margin: 0 }}>
-              Totals show once 5 or more people have logged one.{' '}
-              {s.owners < 5 && `${5 - s.owners} more to go.`}
+              No one has logged one yet. Own one? Be the first.
             </p>
           </div>
         )}
@@ -102,7 +101,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 ) : (
                   <>
                     <span style={{ borderTop: '1px dashed var(--line)' }} />
-                    <span className="faint" style={{ textAlign: 'right' }}>Too few yet</span>
+                    <span className="faint" style={{ textAlign: 'right' }}>None yet</span>
                   </>
                 )}
               </div>
@@ -112,7 +111,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <span><i style={{ background: 'var(--ink)' }} />Working</span>
             <span><i style={{ background: 'var(--mid)' }} />Kind of</span>
             <span><i style={{ background: 'var(--low)' }} />Stopped</span>
-            <span>Numbers show once a group has 5 or more owners.</span>
           </div>
         </section>
         <aside>

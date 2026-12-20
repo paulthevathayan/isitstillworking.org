@@ -13,7 +13,7 @@
 --
 -- Privacy rules are enforced here in the database (Row Level Security), not only in the website:
 -- people can only read and change their own items and answers. Product pages get their numbers
--- from functions that return totals only, and only once 5 or more people own the product.
+-- from functions that return totals only (no minimum number of owners for now).
 
 -- ---------------------------------------------------------------------------
 -- profiles
@@ -234,7 +234,7 @@ create policy "Add check-ins to own items" on public.check_ins for insert to aut
 -- Public functions (they run with extra rights, so they only ever return totals)
 -- ---------------------------------------------------------------------------
 
--- Product list with counts, and "% working at 3–5 years" once there are 5+ owners in that group.
+-- Product list with counts, and "% working at 3–5 years" once anyone has one that age.
 create function public.products_overview(p_category text default null, p_limit int default 100)
 returns table (
   id uuid, slug text, make text, model text, category text,
@@ -249,7 +249,7 @@ as $$
     p.id, p.slug, p.make, p.model, p.category,
     count(f.id)::int as logged,
     case
-      when count(distinct f.owner_id) filter (where f.age_years between 3 and 5) >= 5
+      when count(f.id) filter (where f.age_years between 3 and 5) > 0
       then round(100.0
              * count(f.id) filter (where f.age_years between 3 and 5 and f.status in ('yes', 'kind_of'))
              / count(f.id) filter (where f.age_years between 3 and 5))::int
@@ -262,7 +262,7 @@ as $$
   limit least(greatest(p_limit, 1), 500);
 $$;
 
--- One product's totals. Nothing but the counts of owners and items until 5+ people own it.
+-- One product's totals. No minimum number of owners for now (it used to be 5).
 create function public.product_summary(p_product uuid)
 returns json
 language sql
@@ -298,17 +298,17 @@ as $$
   select json_build_object(
     'logged', t.logged,
     'owners', t.owners,
-    'enough', t.owners >= 5,
-    'totals', case when t.owners >= 5 then json_build_object(
+    'enough', t.owners > 0,
+    'totals', case when t.owners > 0 then json_build_object(
                 'working', t.working, 'kind_of', t.kind_of, 'stopped', t.stopped, 'passed_on', t.passed_on) end,
-    'bands', case when t.owners >= 5 then (
+    'bands', case when t.owners > 0 then (
                 select json_agg(json_build_object(
                   'label', b.label,
-                  'enough', b.owners >= 5,
-                  'n',       case when b.owners >= 5 then b.n end,
-                  'yes',     case when b.owners >= 5 then b.yes end,
-                  'kind_of', case when b.owners >= 5 then b.kind_of end,
-                  'no',      case when b.owners >= 5 then b.no end
+                  'enough', b.owners > 0,
+                  'n',       case when b.owners > 0 then b.n end,
+                  'yes',     case when b.owners > 0 then b.yes end,
+                  'kind_of', case when b.owners > 0 then b.kind_of end,
+                  'no',      case when b.owners > 0 then b.no end
                 ) order by b.ord) from bands b) end
   )
   from t;

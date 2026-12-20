@@ -21,7 +21,7 @@ export default async function Settings() {
         <div className="field">
           <span className="l">How your data is used</span>
           <p className="mute sm">
-            Your list is private. Product pages show only totals, and only once 5 or more people are in a group.
+            Your list is private. Product pages show only totals, never names.
             Notes appear only if you tick “share” on that item, without your name. Nothing is sold or shared with anyone. <Link href="/about#data">More about your data</Link>
           </p>
         </div>
