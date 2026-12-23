@@ -330,7 +330,7 @@ export default function ItemForm({ editId, product, makes, showConsent, initial 
         )}
 
         <p className="err" role="alert">{err}</p>
-        <button className="btn full" disabled={pending}>
+        <button className={`btn full${editId ? '' : ' log'}`} disabled={pending}>
           {pending ? 'Saving…' : editId ? 'Save changes' : 'Save to my list'}
         </button>
         {editId && (

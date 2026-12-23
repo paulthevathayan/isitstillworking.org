@@ -1,5 +1,5 @@
 /* One stylesheet for the whole site. Black and white on light grey, Space Grotesk everywhere. */
-:root{color-scheme:light dark;--bg:light-dark(#F2F2F2,#151515);--ink:light-dark(#111,#EDEDED);--mute:light-dark(#555,#B0B0B0);--faint:light-dark(#666,#9A9A9A);--line:light-dark(#DADADA,#333);--card:light-dark(#fff,#1F1F1F);--mid:light-dark(#8C8C8C,#8A8A8A);--low:light-dark(#CFCFCF,#444)}
+:root{color-scheme:light dark;--gold-d:#B97F12;--gold:#EDB93A;--gold-l:#FFF0B3;--gold-ink:#2E1F00;--bg:light-dark(#F2F2F2,#151515);--ink:light-dark(#111,#EDEDED);--mute:light-dark(#555,#B0B0B0);--faint:light-dark(#666,#9A9A9A);--line:light-dark(#DADADA,#333);--card:light-dark(#fff,#1F1F1F);--mid:light-dark(#8C8C8C,#8A8A8A);--low:light-dark(#CFCFCF,#444)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-sans),system-ui,sans-serif;overflow-x:clip;font-feature-settings:'tnum'}
 a{color:inherit}a:hover{color:var(--mute)}
@@ -94,23 +94,33 @@ figure{margin:0;padding:16px 0;border-top:1px solid var(--line)}blockquote{margi
 footer{border-top:1px solid var(--line);padding-block:28px 40px;font-size:14px;color:var(--faint)}
 @media(max-width:600px){.band{grid-template-columns:56px minmax(0,1fr) 96px;gap:10px;font-size:14px}.stats b{font-size:36px}}
 .btn.big{min-height:68px;padding:0 40px;font-size:21px;font-weight:600;gap:12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
-.hero-search{max-width:440px;margin:56px auto 0;text-align:left}
+.hero-search{max-width:360px;margin:64px auto 0;text-align:left;opacity:.8}
+.hero-search .under{font-size:15px;height:42px;border-bottom-width:1px}
+.hero-search svg{top:10px;width:18px;height:18px}
 nav.main a{display:inline-flex;align-items:center;gap:7px}
 nav.main svg{flex:none}
 /* Playful logging: the Log button, stars and the moment after saving. */
-.btn.log{position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s,opacity .18s;animation:breathe 3.2s ease-in-out infinite}
-.btn.log:hover{opacity:1;transform:translateY(-3px) scale(1.03);box-shadow:0 18px 36px -14px rgba(0,0,0,.55)}
-.btn.log:active{transform:translateY(1px) scale(.96);box-shadow:0 4px 10px -6px rgba(0,0,0,.5);transition-duration:.06s}
+.btn.log{position:relative;overflow:hidden;color:var(--gold-ink);font-weight:600;background:linear-gradient(110deg,var(--gold-d) 0%,var(--gold) 22%,var(--gold-l) 42%,var(--gold) 58%,var(--gold-d) 80%,var(--gold) 100%);background-size:260% 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(120,70,0,.35),0 10px 30px -10px rgba(201,140,20,.75);transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s;animation:shimmer 3.5s linear infinite,glow 2.6s ease-in-out infinite}
+.btn.log:hover{color:var(--gold-ink);opacity:1;transform:translateY(-3px) scale(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(120,70,0,.35),0 18px 44px -10px rgba(230,165,30,.95)}
+.btn.log:active{transform:translateY(1px) scale(.96);transition-duration:.06s}
 .btn.log .plus{display:inline-block;font-size:1.3em;line-height:1;font-weight:400;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .btn.log:hover .plus{transform:rotate(90deg) scale(1.15)}
-.btn.log .glint{position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:glint 4.5s ease-in-out 1.2s infinite;pointer-events:none}
-@keyframes glint{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-@keyframes breathe{0%,100%{box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}50%{box-shadow:0 14px 38px -10px rgba(0,0,0,.6)}}
-.btn.log:hover,.btn.log:active{animation-play-state:paused}
+.btn.log .glint{position:absolute;inset:0;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.85) 50%,transparent 62%);transform:translateX(-120%);animation:glint 3.2s ease-in-out .8s infinite;pointer-events:none;mix-blend-mode:soft-light}
+@keyframes glint{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes shimmer{to{background-position:-260% 0}}
+@keyframes glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.08) saturate(1.1)}}
+.log-wrap{position:relative;display:inline-block}
+.log-wrap .spark{position:absolute;color:var(--gold);pointer-events:none;animation:twinkle 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(240,185,60,.8))}
+.log-wrap .spark:nth-of-type(1){top:-14px;left:-10px;font-size:20px}
+.log-wrap .spark:nth-of-type(2){bottom:-10px;right:-8px;font-size:15px;animation-delay:.8s}
+.log-wrap .spark:nth-of-type(3){top:-6px;right:18%;font-size:11px;animation-delay:1.6s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+nav.main a.navlog{min-height:0;padding:8px 14px;margin-left:6px;font-size:15px;gap:6px;animation:shimmer 3.5s linear infinite}
+.gold{color:var(--gold-d)}
 .scorebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:14px 0 18px;margin-bottom:12px;border-top:1px solid var(--ink)}
 .scorebar b{font-size:28px;letter-spacing:-.02em}
 .stars{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.stars>span{display:inline-flex;animation:starin .4s cubic-bezier(.3,1.6,.5,1) both}
+.stars>span{display:inline-flex;color:var(--gold-d);animation:starin .4s cubic-bezier(.3,1.6,.5,1) both}
 .stars>span.pop{animation:starpop .9s cubic-bezier(.3,1.6,.5,1) .5s both}
 @keyframes starin{from{transform:scale(0) rotate(-40deg);opacity:0}}
 @keyframes starpop{0%{transform:scale(0) rotate(-120deg);opacity:0}60%{transform:scale(1.8) rotate(10deg);opacity:1}100%{transform:none}}
@@ -120,8 +130,8 @@ nav.main svg{flex:none}
 @keyframes celein{from{transform:translateY(-14px) scale(.96);opacity:0}}
 .cele b{font-size:18px}
 .cele-star{position:relative;display:inline-flex;width:56px;height:56px;align-items:center;justify-content:center;flex:none}
-.cele-star svg{animation:starpop .9s cubic-bezier(.3,1.6,.5,1) .15s both}
-.cele-star i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--ink);opacity:0;animation:spark .8s ease-out .45s both;transform:rotate(var(--a))}
+.cele-star svg{color:var(--gold);filter:drop-shadow(0 0 6px rgba(240,185,60,.7));animation:starpop .9s cubic-bezier(.3,1.6,.5,1) .15s both}
+.cele-star i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--gold);opacity:0;animation:spark .8s ease-out .45s both;transform:rotate(var(--a))}
 .cele-star i:nth-child(even){width:4px;height:4px;margin:-2px;background:var(--mid)}
 @keyframes spark{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-40px)}}
 .cele-pts{position:relative;display:flex;align-items:baseline;gap:6px}
@@ -129,4 +139,4 @@ nav.main svg{flex:none}
 .cele-gain{position:absolute;left:0;top:-20px;font-weight:600;font-size:15px;animation:floatup 1.4s ease-out .4s both}
 @keyframes floatup{0%{opacity:0;transform:translateY(10px)}25%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
 .cele-x{position:absolute;top:6px;right:10px;border:0;background:none;font-size:22px;line-height:1;padding:6px;cursor:pointer;color:var(--faint)}
-@media(prefers-reduced-motion:reduce){.btn.log,.btn.log .glint,.stars>span,.list>li.fresh,.cele,.cele-star svg,.cele-star i,.cele-gain{animation:none}.btn.log .glint{display:none}.cele-gain{opacity:1}}
+@media(prefers-reduced-motion:reduce){.log-wrap .spark{display:none}nav.main a.navlog,.btn.log,.btn.log .glint,.stars>span,.list>li.fresh,.cele,.cele-star svg,.cele-star i,.cele-gain{animation:none}.btn.log .glint{display:none}.cele-gain{opacity:1}}

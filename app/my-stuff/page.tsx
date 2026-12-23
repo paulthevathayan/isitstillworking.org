@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import LogLink from '@/components/LogLink';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getUser } from '@/lib/supabase/server';
 import Mark from '@/components/Mark';
 import Star from '@/components/Star';
 import Celebrate from '@/components/Celebrate';
-import { POINTS, pointsFor, score } from '@/lib/score';
+import { pointsFor, score } from '@/lib/score';
 import { HOWS, LABEL, gotWhen, shown, type ItemFact, type Shown } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'My stuff' };
@@ -45,7 +46,7 @@ export default async function MyStuff({ searchParams }: { searchParams: Promise<
             Only you can see this list. {profile?.yearly_email ? 'Yearly email is on.' : <>Yearly email is off. <Link href="/settings">Turn it on</Link></>}
           </p>
         </div>
-        <Link className="btn log" href="/add"><span className="plus" aria-hidden="true">+</span>Log something</Link>
+        <LogLink className="btn log" href="/add"><span className="plus" aria-hidden="true">+</span>Log something<span className="glint" aria-hidden="true" /></LogLink>
       </div>
       <div className="scorebar">
         <span className="stars" aria-label={`${items.length} stars`}>
@@ -58,9 +59,6 @@ export default async function MyStuff({ searchParams }: { searchParams: Promise<
           {!items.length && <span className="sm faint">No stars yet</span>}
         </span>
         <span><b>{total}</b> <span className="mute">points</span></span>
-        <span className="sm faint" style={{ flexBasis: '100%' }}>
-          {POINTS.log} points a log, +{POINTS.note} with a note, +{POINTS.old} if it&apos;s 5 years or older.
-        </span>
       </div>
       <div className="tabs">
         {TABS.map(([k, l]) => (

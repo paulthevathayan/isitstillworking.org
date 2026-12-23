@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LogLink from '@/components/LogLink';
 import { getUser } from '@/lib/supabase/server';
 import ProductSearch from '@/components/ProductSearch';
 import ProductList, { type OverviewRow } from '@/components/ProductList';
@@ -12,16 +13,21 @@ export default async function Home() {
       <section className="hero">
         <h1>Is it still working?</h1>
         <p className="mute lede">Log what you own. Once a year, we ask. The answers show what really lasts.</p>
-        <Link className="btn big log" href={user ? '/add' : '/signin?next=/add'}>
-          <span className="plus" aria-hidden="true">+</span>
-          Log something you own
-          <span className="glint" aria-hidden="true" />
-        </Link>
+        <span className="log-wrap">
+          <span className="spark" aria-hidden="true">✦</span>
+          <span className="spark" aria-hidden="true">✦</span>
+          <span className="spark" aria-hidden="true">✦</span>
+          <LogLink className="btn big log" href={user ? '/add' : '/signin?next=/add'}>
+            <span className="plus" aria-hidden="true">+</span>
+            Log something you own
+            <span className="glint" aria-hidden="true" />
+          </LogLink>
+        </span>
         <p className="sm mute" style={{ marginTop: 16 }}>
           {user ? (
             <Link href="/my-stuff">Go to my stuff</Link>
           ) : (
-            'Takes a minute. Every log earns a ★.'
+            <>Takes a minute. Every log earns a <span className="gold">★</span>.</>
           )}
         </p>
         <div className="hero-search">
