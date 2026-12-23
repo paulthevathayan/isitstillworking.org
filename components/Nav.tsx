@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import LogLink from '@/components/LogLink';
 import { usePathname } from 'next/navigation';
 
 // Small line icons next to each nav link.
@@ -62,6 +63,11 @@ export default function Nav({ signedIn }: { signedIn: boolean }) {
           </Link>
         );
       })}
+      {path !== '/add' && path !== '/' && (
+        <LogLink className="btn log navlog" href={signedIn ? '/add' : '/signin?next=/add'}>
+          <span className="plus" aria-hidden="true">+</span>Log
+        </LogLink>
+      )}
     </nav>
   );
 }
