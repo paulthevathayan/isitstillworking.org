@@ -148,7 +148,7 @@ export async function saveItem(input: ItemInput): Promise<{ error: string }> {
   if (error || !item) return { error: 'Could not save. Check the years and try again.' };
   await supabase.from('check_ins').insert({ item_id: item.id, status: input.status, source: input.stillHave ? 'added' : 'left' });
   revalidatePath('/', 'layout');
-  redirect('/my-stuff');
+  redirect(`/my-stuff?logged=${item.id}`);
 }
 
 export async function deleteItem(id: string) {
